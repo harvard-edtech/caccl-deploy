@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - `bin/bulk-deploy.sh` - run `stack diff`, create change sets, view them, or execute them across all (or a subset of) apps in an account
+- apps whose `appEnvironment` doesn't set `SESSION_SECRET` get one generated in SecretsManager (created once, then kept across deploys), and apps that don't set `COOKIE_NAME` get `[stack name]-session`. CACCL apps otherwise pick a random secret and cookie name at startup, which logs all users out on every restart and deploy. Values already in `appEnvironment` are left alone
 
 ## [0.24.0] - 2026-11-19
 
