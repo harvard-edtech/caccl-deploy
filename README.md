@@ -250,6 +250,8 @@ Now the optional stuff.
 
 `appEnvironment` ({ [string]: string }) - a set of key value pairs that will be injected into your app's runtime container environment. You'll probably have some of these. Note that the actual values of these are always stored as SecretsManager entries, and your ECS Fargate Task Definition will be created with the ARN values of those secrets. `caccl-deploy` manages the registering/resolving for you, so when you run `caccl-deploy show --app my-app` the output will contain the raw, dereferenced strings. You can add the `--keep-secret-arns` flag to see the actual ARN values.
 
+If `appEnvironment` doesn't set `SESSION_SECRET`, the stack generates one in SecretsManager the first time it's deployed and keeps it on later deploys. If it doesn't set `COOKIE_NAME`, the app gets `[stack name]-session`. This keeps CACCL apps from picking a random session secret and cookie name at startup, which logs all users out on every restart and deploy.
+
 `notifications.slack` (string) - a slack webhook URL. If configured this will result in a Lambda function being added to your stack and subscribed to the stack's SNS topic for alert notifications.
 
 `notifications.email` ([string])- an email address for subscribing to the stack's SNS topic for alerts and other notifications. This setting also supports a list of addresses, which would be represented as `notifications.email.[0-n]`. In other words, the following configuration is also supported:

@@ -53,6 +53,7 @@ export class CacclDeployStack extends Stack {
       envVars: props.appEnvironment,
     });
     appEnv.addEnvironmentVar('CIDR_NET', vpc.vpcCidrBlock);
+    appEnv.addSessionDefaults();
 
     /**
      * create the docdb if needed so we can add it's endpoint url
